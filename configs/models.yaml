@@ -1,0 +1,18 @@
+engines:
+  rembg:
+    model_id: "u2net"
+    local_path: null
+    license: "Apache-2.0"
+    notes: "Open source, general-purpose background removal"
+  bria:
+    model_id: "briaai/RMBG-2.0"
+    local_path: "models/bria"
+    license: "Non-commercial (see BRIA license)"
+    notes: "Higher quality, non-commercial license by default"
+    huggingface_repo: "briaai/RMBG-2.0"
+  birefnet:
+    model_id: "ZhengPeng7/BiRefNet"
+    local_path: "models/birefnet"
+    license: "MIT"
+    notes: "High-resolution segmentation, optional engine"
+    huggingface_repo: "ZhengPeng7/BiRefNet"

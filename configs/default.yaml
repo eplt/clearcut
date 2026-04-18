@@ -1,0 +1,28 @@
+input_extensions: [".png", ".jpg", ".jpeg"]
+recursive: true
+save_masks: true
+save_runnerups: true
+max_workers: 2
+review_gap_threshold: 3.0
+minimum_acceptable_score: 60.0
+preprocess:
+  exif_transpose: true
+  pad_border_px: 0
+  max_dimension: null
+scoring:
+  weights:
+    foreground_completeness: 0.30
+    background_suppression: 0.20
+    edge_quality: 0.25
+    center_crop_sanity: 0.10
+    consensus_score: 0.15
+engines:
+  rembg:
+    enabled: true
+    model: u2net
+  bria:
+    enabled: true
+    device: cpu
+  birefnet:
+    enabled: false
+    device: cpu

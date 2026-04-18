@@ -1,0 +1,75 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "clearcut"
+version = "0.2.0"
+description = "Local background removal ensemble for macOS — multiple AI models compete, the best output wins"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.11"
+authors = [
+    {name = "ClearCut Contributors"}
+]
+keywords = [
+    "background-removal",
+    "image-processing",
+    "ensemble",
+    "macos",
+    "ai",
+    "rembg",
+    "bria",
+    "birefnet",
+    "transparent-png",
+    "batch-processing",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: MacOS :: MacOS X",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Multimedia :: Graphics :: Graphics Conversion",
+    "Topic :: Scientific/Engineering :: Image Processing",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "pillow>=10.0.0",
+    "numpy>=1.24.0",
+    "pandas>=2.0.0",
+    "pyyaml>=6.0",
+    "rich>=13.0.0",
+    "typer>=0.9.0",
+    "rembg[cpu]>=2.0.50",
+    "scikit-image>=0.21.0",
+]
+
+[project.optional-dependencies]
+ml = [
+    "torch>=2.0.0",
+    "torchvision>=0.15.0",
+    "transformers>=4.30.0",
+]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-cov>=4.0.0",
+]
+
+[project.scripts]
+clearcut = "clearcut.cli:app"
+
+[project.urls]
+Homepage = "https://github.com/eplt/clearcut"
+Documentation = "https://github.com/eplt/clearcut/blob/main/README.md"
+Issues = "https://github.com/eplt/clearcut/issues"
+Source = "https://github.com/eplt/clearcut"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
